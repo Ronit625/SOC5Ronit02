@@ -1,81 +1,94 @@
+
 #include<iostream>
 using namespace std;
+
 int main()
 {
-    int c;
-    cout<<"Exception Handling"<<endl;
-    cout<<"1. Divide by zero"<<endl;
+    int choice;
+
+    cout<<"EXCEPTION HANDLING"<<endl;
+    cout<<"1. Divide by Zero"<<endl;
     cout<<"2. Bank Withdrawal"<<endl;
-    cout<<"3. Multiple Exception"<<endl;
+    cout<<"3. Multiple Exceptions"<<endl;
+
     cout<<"Enter your choice: ";
-    cin>>c;
+    cin>>choice;
+
     try
     {
-        if(c==1)
+        if(choice == 1)
         {
             int a,b;
-            cout<<"Enter 2 numbers: "<<endl;
-            cin>>a;
-            cin>>b;
-            if(b==0)
-            {
+
+            cout<<"Enter two numbers: ";
+            cin>>a>>b;
+
+            if(b == 0)
                 throw b;
-            }
-            else
-            {
-                cout<<"Result: "<<a/b<<endl;
-            }
+
+            cout<<"Division = "<<a/b<<endl;
         }
-        else if(c==2)
+
+        else if(choice == 2)
         {
-            float b,amt;
-            cout<<"Enter balance and amount to withdraw: "<<endl;
-            cin>>b;
-            cin>>amt;
-            if(amt>b)
-            {
-                throw "Insufficient Balance";
-            }
-            if(amt<=0)
-            {
-                throw "Invalid Amount";
-            }
-            b=b-amt;
-            cout<<"Transaction Successful"<<endl;
-            cout<<"Remaining Balance: "<<b<<endl;
+            float balance,amount;
+
+            cout<<"Enter Account Balance: ";
+            cin>>balance;
+
+            cout<<"Enter Withdrawal Amount: ";
+            cin>>amount;
+
+            if(amount > balance)
+                throw "Insufficient Balance!";
+
+            if(amount <= 0)
+                throw "Invalid Withdrawal Amount!";
+
+            balance = balance - amount;
+
+            cout<<"Withdrawal Successful!"<<endl;
+            cout<<"Remaining Balance: "<<balance<<endl;
         }
-        else if(c==3)
+
+        else if(choice == 3)
         {
             int num;
-            cout<<"Enter a number: "<<endl;
+
+            cout<<"Enter a number: ";
             cin>>num;
-            if(num<0)
-            {
+
+            if(num < 0)
                 throw num;
-            }
-            else if(num==0)
-            {
-                throw "Zero is not allowed";
-            }
-            cout<<"Number is positive"<<endl;
-            else
-            {
-                throw "Invalid choice";
-            }
-            catch(int x)
-            {
-                cout<<"Integer Exception"<<x<<endl;
-            }
-            catch(const char* msg)
-            {
-                cout<<"String Exception: "<<msg<<endl;
-            }
-            catch(...)
-            {
-                cout<<"Unknown Exception"<<endl;
-            }
-            return 0;
-        }     
-             
+
+            if(num == 0)
+                throw "Number is Zero";
+
+            cout<<"Number is Positive"<<endl;
+        }
+
+        else
+        {
+            throw "Invalid Choice!";
+        }
     }
+
+    catch(int x)
+    {
+        cout<<"Integer Exception Caught!"<<endl;
+        cout<<"Error: "<<x<<endl;
+    }
+
+    catch(const char* msg)
+    {
+        cout<<"Exception Caught!"<<endl;
+        cout<<"Error: "<<msg<<endl;
+    }
+
+    catch(...)
+    {
+        cout<<"Unknown Exception Occurred!"<<endl;
+    }
+
+    return 0;
 }
