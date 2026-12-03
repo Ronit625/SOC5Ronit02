@@ -1,78 +1,94 @@
+
 #include<iostream>
 using namespace std;
-class Person
-{
-    public:
-    string n;
-    int age;
-    public:
-    void i1()
-    {
-        cout<<"Enter name: ";
-        cin>>n;
-        cout<<"Enter age: ";
-        cin>>age;
-    }
-    void display()
-    {
-        cout<<"Name: "<<n<<endl;
-        cout<<"Age: "<<age<<endl;
-    }
-};
-class Student:virtual public Person
-{
-    public:
-    int rolln;
-    public:
-    void i2()
-    {
-        cout<<"Enter roll number: ";
-        cin>>rolln;
-    }
-    void d2()
-    {
-        cout<<"Roll number: "<<rolln<<endl;
-    }
-};
-class Employee:virtual public Person
-{
-    public:
-    int empid;
-    public:
-    void i3()
-    {
-        cout<<"Enter employee id: ";
-        cin>>empid;
-    }
-    void d1()
-    {
-        cout<<"Employee id: "<<empid<<endl;
-    }
-};
-class Info:public Student,public Employee
-{
-    public:
-    void display()
-    {
-        cout<<"Name: "<<n<<endl;
-        cout<<"Age: "<<age<<endl;
-        Student::d2();
-        Employee::d1();
-    }
-};
+
 int main()
 {
-    Info ob;
-    ob.i1();
-    ob.i2();
-    ob.i3();
-    ob.d2();
-    ob.d1();
-    ob.display();
+    int choice;
 
-    cout<<"Ambiguity"<<endl;
-    ob.Student::display();
-    ob.Employee::display();
+    cout<<"EXCEPTION HANDLING"<<endl;
+    cout<<"1. Divide by Zero"<<endl;
+    cout<<"2. Bank Withdrawal"<<endl;
+    cout<<"3. Multiple Exceptions"<<endl;
+
+    cout<<"Enter your choice: ";
+    cin>>choice;
+
+    try
+    {
+        if(choice == 1)
+        {
+            int a,b;
+
+            cout<<"Enter two numbers: ";
+            cin>>a>>b;
+
+            if(b == 0)
+                throw b;
+
+            cout<<"Division = "<<a/b<<endl;
+        }
+
+        else if(choice == 2)
+        {
+            float balance,amount;
+
+            cout<<"Enter Account Balance: ";
+            cin>>balance;
+
+            cout<<"Enter Withdrawal Amount: ";
+            cin>>amount;
+
+            if(amount > balance)
+                throw "Insufficient Balance!";
+
+            if(amount <= 0)
+                throw "Invalid Withdrawal Amount!";
+
+            balance = balance - amount;
+
+            cout<<"Withdrawal Successful!"<<endl;
+            cout<<"Remaining Balance: "<<balance<<endl;
+        }
+
+        else if(choice == 3)
+        {
+            int num;
+
+            cout<<"Enter a number: ";
+            cin>>num;
+
+            if(num < 0)
+                throw num;
+
+            if(num == 0)
+                throw "Number is Zero";
+
+            cout<<"Number is Positive"<<endl;
+        }
+
+        else
+        {
+            throw "Invalid Choice!";
+        }
+    }
+
+    catch(int x)
+    {
+        cout<<"Integer Exception Caught!"<<endl;
+        cout<<"Error: "<<x<<endl;
+    }
+
+    catch(const char* msg)
+    {
+        cout<<"Exception Caught!"<<endl;
+        cout<<"Error: "<<msg<<endl;
+    }
+
+    catch(...)
+    {
+        cout<<"Unknown Exception Occurred!"<<endl;
+    }
+
     return 0;
 }
-
